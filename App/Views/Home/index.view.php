@@ -6,7 +6,7 @@
     </div>
 </section>
 
-<!-- Sekcia: E-shop / Produkty -->
+<!-- Sekcia: Workshopy -->
 <section id="eshp" class="section">
     <div class="container">
         <div class="section-header">
@@ -20,16 +20,24 @@
             <?php if (!empty($workshopy)): ?>
                 <?php foreach ($workshopy as $workshop): ?>
                     <article class="card">
-                        <div class="card-image">Fotografia</div>
+                        <div class="card-image" style="display: flex; align-items: center; justify-content: center; background: #eee; height: 150px;">Fotografia</div>
                         <div class="card-content">
-                            <h3 class="card-title"><?= htmlspecialchars($workshop['nazov']) ?></h3>
-                            <div class="card-footer">
-                                <span class="price"><?= htmlspecialchars($workshop['cena']) ?></span>
+                            <h3 class="card-title"><?= htmlspecialchars($workshop->getNazov()) ?></h3>
+
+                            <!-- Zobrazenie adresy -->
+                            <p style="font-size: 0.9rem; color: #666; margin: 8px 0;">
+                                📍 <?= htmlspecialchars($workshop->getAdresa()) ?>
+                            </p>
+
+                            <div class="card-footer" style="margin-top: 15px;">
+                                <span class="price"><?= number_format($workshop->getCena(), 2, ',', ' ') ?> €</span>
                             </div>
-                            <a href="#" class="btn btn-outline">Prihlásiť sa</a>
+                            <a href="#" class="btn btn-outline" style="margin-top: 15px; display: inline-block;">Prihlásiť sa</a>
                         </div>
                     </article>
                 <?php endforeach; ?>
+            <?php else: ?>
+                <p>Zatiaľ nie sú dostupné žiadne workshopy.</p>
             <?php endif; ?>
         </div>
     </div>

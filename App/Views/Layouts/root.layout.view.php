@@ -29,6 +29,9 @@ $currentAction = $_GET['a'] ?? 'index';
                     <a href="<?= $link->url('home.eshop') ?>" class="<?= ($currentAction === 'eshop') ? 'active' : '' ?>">
                         E-shop
                     </a>
+                    <a href="<?= $link->url('home.eshopAdmin') ?>" class="<?= ($currentAction === 'eshopAdmin') ? 'active' : '' ?>">
+                        E-shopAdmin
+                    </a>
                 </li>
                 <li><!-- Informácie sú aktívne, ak sme na domovskej stránke a akcia NIE JE e-shop (alebo je 'index') -->
                     <a href="<?= $link->url('home.info')?>" class="<?= ( $currentAction === 'info') ? 'active' : '' ?>">

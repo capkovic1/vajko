@@ -8,7 +8,7 @@
 </head>
 <body>
 
-<!-- HLAVIČKA (rovnaká ako na hlavnej stránke, len iné odkazy) -->
+<!-- HLAVIČKA -->
 <header class="site-header">
     <div class="container header-inner">
         <a href="index.html" class="logo">TRICKING<span>WORKSHOP</span></a>
@@ -34,83 +34,47 @@
         <div class="section-header">
             <h1>E-shop</h1>
             <p>Vyber si svoj produkt.</p>
+
+            <!-- Tlačidlo na pridanie nového produktu -->
+            <div style="margin-top: 20px;">
+                <a href="/product/add" class="btn btn-primary">+ Pridať nový produkt</a>
+            </div>
         </div>
 
-        <!-- Mriežka produktov (6 kariet) -->
+        <!-- Mriežka produktov (Dynamická cez PHP objekty) -->
         <div class="grid">
+            <?php if (!empty($produkty)): ?>
+            <?php foreach ($produkty as $produkt): ?>
+            <!-- Karta produktu -->
+            <div class="card">
+                <div class="card-image">
+                    <?php if ($produkt->getCestaKObrazku()): ?>
+                    <img src="/<?= htmlspecialchars($produkt->getCestaKObrazku()) ?>" alt="<?= htmlspecialchars($produkt->getNazov()) ?>" style="width: 100%; height: 100%; object-fit: cover;">
+                    <?php else: ?>
+                    Fotografia
+                    <?php endif; ?>
+                </div>
 
-            <!-- Produkt 1 -->
-            <a href="#produkt-1" class="card">
-                <div class="card-image">Fotografia</div>
                 <div class="card-content">
-                    <h3 class="card-title">Produkt</h3>
+                    <h3 class="card-title"><?= htmlspecialchars($produkt->getNazov()) ?></h3>
+                    <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;"><?= htmlspecialchars($produkt->getPopis()) ?></p>
+
                     <div class="card-footer">
-                        <span class="price">X,XX€</span>
-                        <span class="rating">***** XX</span>
+                        <span class="price"><?= number_format($produkt->getCena(), 2, ',', ' ') ?> €</span>
+                        <span class="stock">Skladom: <?= $produkt->getMnozstvo() ?> ks</span>
+                    </div>
+
+                    <!-- Tlačidlá pre CRUD operácie -->
+                    <div class="card-actions" style="margin-top: 15px; display: flex; gap: 10px;">
+                        <a href="/product/edit?id=<?= $produkt->getId() ?>" class="btn btn-sm" style="background: #f0ad4e; color: white; padding: 5px 10px; text-decoration: none; border-radius: 4px;">Upraviť</a>
+                        <a href="/product/delete?id=<?= $produkt->getId() ?>" class="btn btn-sm" style="background: #d9534f; color: white; padding: 5px 10px; text-decoration: none; border-radius: 4px;" onclick="return confirm('Naozaj chceš vymazať tento produkt?');">Vymazať</a>
                     </div>
                 </div>
-            </a>
-
-            <!-- Produkt 2 -->
-            <a href="#produkt-2" class="card">
-                <div class="card-image">Fotografia</div>
-                <div class="card-content">
-                    <h3 class="card-title">Produkt</h3>
-                    <div class="card-footer">
-                        <span class="price">X,XX€</span>
-                        <span class="rating">***** XX</span>
-                    </div>
-                </div>
-            </a>
-
-            <!-- Produkt 3 -->
-            <a href="#produkt-3" class="card">
-                <div class="card-image">Fotografia</div>
-                <div class="card-content">
-                    <h3 class="card-title">Produkt</h3>
-                    <div class="card-footer">
-                        <span class="price">X,XX€</span>
-                        <span class="rating">***** XX</span>
-                    </div>
-                </div>
-            </a>
-
-            <!-- Produkt 4 -->
-            <a href="#produkt-4" class="card">
-                <div class="card-image">Fotografia</div>
-                <div class="card-content">
-                    <h3 class="card-title">Produkt</h3>
-                    <div class="card-footer">
-                        <span class="price">X,XX€</span>
-                        <span class="rating">***** XX</span>
-                    </div>
-                </div>
-            </a>
-
-            <!-- Produkt 5 -->
-            <a href="#produkt-5" class="card">
-                <div class="card-image">Fotografia</div>
-                <div class="card-content">
-                    <h3 class="card-title">Produkt</h3>
-                    <div class="card-footer">
-                        <span class="price">X,XX€</span>
-                        <span class="rating">***** XX</span>
-                    </div>
-                </div>
-            </a>
-
-            <!-- Produkt 6 -->
-            <a href="#produkt-6" class="card">
-                <div class="card-image">Fotografia</div>
-                <div class="card-content">
-                    <h3 class="card-title">Produkt</h3>
-                    <div class="card-footer">
-                        <span class="price">X,XX€</span>
-                        <span class="rating">***** XX</span>
-                    </div>
-                </div>
-            </a>
-
+            </div>
+            <?php endforeach; ?>
+            <?php else: ?>
+            <p>Zatiaľ nie sú dostupné žiadne produkty.</p>
+            <?php endif; ?>
         </div>
     </div>
 </main>
