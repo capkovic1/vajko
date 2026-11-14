@@ -26,10 +26,10 @@ $currentAction = $_GET['a'] ?? 'index';
             <ul>
                 <!-- Ak je controller 'eshop', pridaj triedu 'active', inak nič -->
                 <li>
-                    <a href="<?= $link->url('home.eshop') ?>" class="<?= ($currentAction === 'eshop') ? 'active' : '' ?>">
+                    <a href="<?= $link->url('product.index') ?>" class="<?= ($currentAction === 'eshop') ? 'active' : '' ?>">
                         E-shop
                     </a>
-                    <a href="<?= $link->url('home.eshopAdmin') ?>" class="<?= ($currentAction === 'eshopAdmin') ? 'active' : '' ?>">
+                    <a href="<?= $link->url('product.eshopAdmin') ?>" class="<?= ($currentAction === 'eshopAdmin') ? 'active' : '' ?>">
                         E-shopAdmin
                     </a>
                 </li>

@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\Product;
+use App\Models\Review;
 use Framework\Core\BaseController;
 use Framework\Http\HttpException;
 use Framework\Http\Request;
@@ -23,12 +24,19 @@ class ProductController extends BaseController
     {
         return $this->html(['produkty' => Product::getAll()]);
     }
+    public function eshopAdmin(Request $request): Response
+    {
+        // Načítame produkty z databázy a pošleme ich do šablóny (eshopAdmin.view.php)
+        return $this->html([
+            'produkty' => Product::getAll()
+        ]);
+    }
 
     public function add(Request $request): Response
     {
         return $this->html([
-            'produkt' => new Product() // prázdny produkt pre nový záznam
-        ]); // alebo názov view súboru, ktorý používate pre formulár
+            'produkt' => new Product()
+        ]);
     }
 
     /**
@@ -53,9 +61,10 @@ class ProductController extends BaseController
 
         // Framework automaticky naplní dáta z formulára podľa $fillable v modeli!
         $produkt->setFromRequest($request);
+
         $produkt->save();
 
-        return $this->redirect($this->url('home.eshopAdmin')); // Uprav podla názvu route v tvojom projekte
+        return $this->redirect($this->url('product.eshopAdmin')); // Uprav podla názvu route v tvojom projekte
     }
 
     /**
@@ -67,7 +76,7 @@ class ProductController extends BaseController
     {
         $this->findProduct($request)->delete();
 
-        return $this->redirect($this->url('home.eshopAdmin'));
+        return $this->redirect($this->url('product.eshopAdmin'));
     }
 
     /**
@@ -97,4 +106,53 @@ class ProductController extends BaseController
             'produkt' => $produkt
         ]);
     }
+
+    public function addReview(Request $request): Response
+    {
+        $produkt = $this->findProduct($request);
+
+        // Vytvoríme novú recenziu a naplníme ju dátami z requestu
+        $recenzia = new Review();
+        $recenzia->setProduktId($produkt->getId());
+        $recenzia->setAutor($request->value('autor'));
+        $recenzia->setHodnotenie((int)$request->value('hodnotenie'));
+        $recenzia->setKomentar($request->value('komentar'));
+        $recenzia->setDatum(date('Y-m-d H:i:s'));
+        $recenzia->save();
+
+        // Presmerujeme späť na detail produktu
+        return $this->redirect($this->url('product.detail', ['id' => $produkt->getId()]));
+    }
+    public function deleteReview(Request $request): Response
+    {
+        $recenziaId = (int)$request->value('review_id');
+        $recenzia = Review::getOne($recenziaId);
+
+        if ($recenzia === null) {
+            throw new HttpException(404, 'Recenzia neexistuje.');
+        }
+
+        $produktId = $recenzia->getProduktId();
+        $recenzia->delete();
+
+        return $this->redirect($this->url('product.detail', ['id' => $produktId]));
+    }
+    public function editReview(Request $request): Response
+    {
+        $recenziaId = (int)$request->value('review_id');
+        $recenzia = Review::getOne($recenziaId);
+
+        if ($recenzia === null) {
+            throw new HttpException(404, 'Recenzia neexistuje.');
+        }
+
+        // Aktualizujeme recenziu s novými hodnotami z requestu
+        $recenzia->setAutor($request->value('autor'));
+        $recenzia->setHodnotenie((int)$request->value('hodnotenie'));
+        $recenzia->setKomentar($request->value('komentar'));
+        $recenzia->save();
+
+        return $this->redirect($this->url('product.detail', ['id' => $recenzia->getProduktId()]));
+    }
+
 }
