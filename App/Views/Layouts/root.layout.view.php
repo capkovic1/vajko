@@ -61,5 +61,6 @@ $currentAction = $_GET['a'] ?? 'index';
         </div>
     </div>
 </footer>
+<script src="<?= $link->asset('js/script.js') ?>" defer></script>
 </body>
 </html>
